@@ -1370,3 +1370,238 @@ a:hover {
 @keyframes spin {
   to { transform: rotate(360deg); }
 }
+
+/* --- v4.0 Study Progress, Bookmarks & Print-to-PDF --- */
+.desktop-only-btn {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .desktop-only-btn {
+    display: inline-flex;
+  }
+}
+
+.study-progress-box {
+  padding: 10px 16px 12px 16px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.study-progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.study-progress-track {
+  height: 6px;
+  background: var(--border-color);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.study-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #10b981, #3b82f6);
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
+.sidebar-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.sidebar-tab {
+  padding: 10px 8px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.sidebar-tab.active {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+}
+
+.part-nav-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.part-done-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.14);
+  color: #059669;
+}
+
+body.theme-dark .part-done-badge {
+  color: #34d399;
+}
+
+.heading-bookmark-btn {
+  margin-left: 8px;
+  border: none;
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 1.05rem;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  vertical-align: middle;
+  transition: color var(--transition-fast), transform var(--transition-fast);
+}
+
+.heading-bookmark-btn:hover {
+  color: #f59e0b;
+  transform: scale(1.15);
+}
+
+.heading-bookmark-btn.saved {
+  color: #f59e0b;
+}
+
+.bookmark-empty {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 36px 16px;
+  font-size: 0.88rem;
+}
+
+.bookmark-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  margin-bottom: 6px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  transition: border-color var(--transition-fast);
+}
+
+.bookmark-item:hover {
+  border-color: var(--primary);
+}
+
+.bookmark-item-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.bookmark-del-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 0.9rem;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.bookmark-del-btn:hover {
+  background: rgba(239, 68, 68, 0.12);
+  color: #ef4444;
+}
+
+.chapter-complete-bar {
+  margin-top: 36px;
+  display: flex;
+  justify-content: center;
+}
+
+.complete-part-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-color);
+  background: var(--bg-body);
+  color: var(--text-main);
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.complete-part-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.complete-part-btn.completed {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: #10b981;
+  color: #059669;
+}
+
+body.theme-dark .complete-part-btn.completed {
+  color: #34d399;
+}
+
+/* --- Print / PDF Export Stylesheet --- */
+@media print {
+  #progress-bar,
+  .site-header,
+  .sidebar,
+  .sidebar-backdrop,
+  .desktop-toc,
+  .bottom-nav-bar,
+  .scroll-top-btn,
+  .reader-toast,
+  .chapter-footer-nav,
+  .chapter-complete-bar,
+  .copy-btn,
+  .mermaid-zoom-btn,
+  .heading-anchor,
+  .heading-bookmark-btn {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    padding: 0 !important;
+  }
+
+  .main-content {
+    padding: 0 !important;
+  }
+
+  .article-container {
+    max-width: 100% !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+
+  .code-block-container,
+  .mermaid-wrapper,
+  .table-wrapper,
+  .alert-box {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

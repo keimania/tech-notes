@@ -1,51 +1,52 @@
-# 📘 소프트웨어 엔지니어링 올인원 (Software Engineering All-in-One · v3.0)
-> **컴퓨터 기초 원리부터 최신 클라우드·인공지능 아키텍처까지, 단 1권(약 138만 자 · 23,942라인 · 290개 다이어그램 · 101개 실전 면접 Q&A)으로 마스터하는 모바일 친화형 개발자 필독서**
+# 📘 소프트웨어 엔지니어링 올인원 (Software Engineering All-in-One · v4.0)
+> **컴퓨터 기초 원리부터 최신 클라우드·인공지능 아키텍처까지, 단 1권(약 185만 자 · 33,196라인 · 335개 다이어그램 · 332개 실전 코드 · 282개 비교표 · 103개 심층 면접 Q&A)으로 마스터하는 모바일 친화형 개발자 필독서**
 
 🌐 **라이브 모바일 웹 리더 바로가기:** **[https://keimania.github.io/tech-notes/](https://keimania.github.io/tech-notes/)**
 
 ---
 
-## 📱 모바일·데스크톱 웹 리더 (Web Reader v3.0) 안내
+## 📱 모바일·데스크톱 웹 리더 (Web Reader v4.0) 안내
 
-본 저장소는 스마트폰(iOS / Android)과 데스크톱 어디서나 최적의 독서 경험을 제공하는 **반응형 웹 애플리케이션([index.html](./index.html))**을 기본 탑재하고 있습니다.
+본 저장소는 스마트폰(iOS / Android)과 데스크톱 어디서나 최적의 독서·학습 경험을 제공하는 **반응형 웹 애플리케이션([index.html](./index.html))**을 기본 탑재하고 있습니다.
 
-### 🌟 웹 리더 주요 기능
-1. **엄지존(Thumb-Zone) 하단 내비게이션 & 데스크톱 우측 고정 목차(Scroll-Spy)**: 모바일에서는 한 손으로 `[이전]`, `[목차]`, `[검색]`, `[섹션]`, `[다음]`을 조작하고, 데스크톱 와이드 화면에서는 우측 고정 목차가 현재 읽고 있는 섹션을 실시간 추적합니다.
-2. **좌우 스와이프 제스처 & 읽기 위치 자동 저장**: 화면을 좌우로 밀어 파트를 전환하며, 마지막으로 읽던 파트와 스크롤 위치가 브라우저에 자동 저장됩니다.
-3. **3가지 시각 테마 & 4단계 글자 크기 조절**:
-   - ☀️ **라이트 모드** / 📖 **세피아(Sepia) 눈 보호 모드** / 🌙 **다크 모드** (Mermaid 다이어그램도 테마에 맞춰 자동 재렌더링!)
-   - 🔠 **4단계 폰트 스케일링** (14.5px ~ 20px)
-4. **전권 섹션 단위 즉시 통합 검색 (`Ctrl + K`)**:
-   - 10개 파트 138만 자 전체 섹션에서 키워드를 즉시 탐색하고, 결과 클릭 시 해당 소제목 위치로 정확히 스크롤·하이라이트합니다.
-5. **인터랙티브 다이어그램 확대 모달 (`－` / `100%` / `＋`)**:
-   - 본문 내 **290개 Mermaid 아키텍처·시퀀스·ERD 다이어그램**을 전체 화면으로 열어 자유롭게 확대·축소할 수 있습니다.
-6. **코드 원터치 복사 & PWA 홈 화면 추가**:
-   - 모든 실전 코드 블록 상단에 `[📋 복사]` 버튼이 제공되며, 모바일 '홈 화면에 추가'를 통해 앱처럼 실행할 수 있습니다.
+### 🌟 웹 리더 v4.0 주요 기능
+1. **모바일 15배 고속 로딩(청크 지연 로딩 & 백그라운드 프리페치)**: 초기 로딩 시 단 **11.7KB**의 경량 매니페스트(`data/manifest.js`)만 먼저 내려받고, 열람 중인 파트(`data/partXX.json`)만 온디맨드로 불러온 뒤 인접 파트를 유휴 시간에 자동 프리페치합니다. *(로컬 `file://` 직접 열기 시 `book-data.js` 자동 폴백 지원)*
+2. **학습 진도율 트래커 & 섹션 북마크**:
+   - 사이드바 상단 학습 진도 바(`0 / 10 파트 완료`) 및 파트 하단 **학습 완료 체크 버튼** 제공
+   - 모든 `H2` 소제목 옆 별표(`☆` / `★`)로 중요 주제를 저장하고 사이드바 **`북마크`** 탭에서 즉시 점프
+3. **엄지존(Thumb-Zone) 하단 내비게이션 & 데스크톱 우측 고정 목차(Scroll-Spy)**: 한 손 모바일 조작 + 와이드 화면 실시간 목차 추적 + 좌우 스와이프 제스처 + 키보드 단축키(`←`/`→`, `/`, `Ctrl+K`, `T`).
+4. **3가지 시각 테마 · 4단계 글자 크기 · 인쇄/PDF 저장**:
+   - ☀️ **라이트** / 📖 **세피아(눈 보호)** / 🌙 **다크 모드** (Mermaid 11 다이어그램 테마 자동 재렌더링)
+   - 🖨️ **`@media print` 최적화**: 불필요한 내비게이션을 자동 숨김 처리하여 깔끔하게 PDF 저장/인쇄 가능
+5. **전권 섹션 단위 즉시 통합 검색 (`Ctrl + K` 또는 `/`)**:
+   - 10개 파트 755개 세부 섹션(`data/search-index.json`)을 실시간 검색하고 결과 클릭 시 해당 소제목으로 즉시 이동·하이라이트합니다.
+6. **인터랙티브 다이어그램 확대 모달 (`－` / `100%` / `＋`) & 코드 원터치 복사 & PWA 홈 화면 설치**:
+   - **335개 Mermaid 다이어그램** 전체 화면 줌 + **332개 프로덕션 코드** 원터치 복사 + 모바일 홈 화면 앱 실행 지원.
 
 ---
 
-## 📚 전체 목차 및 파트별 바로가기 (v3.0 마스터 완결판)
+## 📚 전체 목차 및 파트별 바로가기 (v4.0 최종 레퍼런스 완결판)
 
-| 파트 | 주제 | 핵심 수록 내용 (v3.0 심화 보강판) | 분량 / 다이어그램 | 파일 링크 |
+| 파트 | 주제 | 핵심 수록 내용 (v4.0 최종 레퍼런스) | 분량 / 다이어그램 | 파일 링크 |
 | :---: | :--- | :--- | :---: | :---: |
-| **PART 01** | **소프트웨어 개발** | CS 8학기 로드맵 & 6개월 자습 플랜, FSM 도메인 모델링 & 결제 4단계 코드 진화, SDLC 7단계 산출물·Feature Flag, 주니어→스태프 성장 매트릭스, AI 에이전틱 코딩 5대 안티패턴 & Q&A 13선 | 2,033줄 · Mermaid 15 | [01_소프트웨어_개발.md](./01_소프트웨어_개발.md) |
-| **PART 02** | **소프트웨어의 종류와 특징** | Ring 0/3 · 펌웨어/드라이버/RTOS 코드, **Wasm & eBPF**, RN JSI/Fabric vs Flutter Impeller vs **KMP**, 슈퍼앱 WebView 3대 트러블슈팅, BFF & Contract-First, Streaming SSR · Optimistic UI · CWV(INP), PWA vs TWA vs Capacitor & Q&A 8선 | 2,752줄 · Mermaid 18 | [02_소프트웨어의_종류와_특징.md](./02_소프트웨어의_종류와_특징.md) |
-| **PART 03** | **개발 언어 및 프레임워크** | AOT/JIT/인터프리터, C 메모리/패딩/버퍼오버플로우, C++ `vtable`/스마트포인터, **SOLID 5대 원칙**, JVM & 미니 IoC 컨테이너, ESM/Vite/Rolldown, 이벤트 루프, React Fiber & `useState` 구현, **Rust**·동시성 4대 모델, Python `uv`/No-GIL, TS, `pnpm` 공급망 보안, ZGC & Q&A 10선 | 2,594줄 · Mermaid 32 | [03_개발_언어_및_프레임워크.md](./03_개발_언어_및_프레임워크.md) |
-| **PART 04** | **개발할 때 알아야 하는 필수 지식** | 자료구조·해시 충돌·캐시 지역성·**Trie/Bloom Filter/LRU `O(1)`**, OpenAPI 자동생성 & OWASP BOLA 보안, REST 성숙도·HATEOAS·`202 Accepted`, 동기/비동기·CORS Preflight, JSON/NDJSON/Protobuf 와이어 포맷, SSE `Last-Event-ID` & Webhook 큐, 5대 알고리즘 & Q&A 10선 | 2,289줄 · Mermaid 24 | [04_개발_필수_지식.md](./04_개발_필수_지식.md) |
-| **PART 05** | **소프트웨어 공학** | 개발 방법론·브룩스/역콘웨이 법칙, 응집도 7단계·결합도 6단계, 기술 부채 4분면, 애자일·Shape Up·리틀의 법칙, SRE(Error Budget)·IDP·Toil, **CI/CD & DevSecOps(SBOM/Cosign)**, **DDD & ArchUnit**, 테스트 더블·Pact·k6·PBT·Flaky, Git 내부 객체·`worktree` & Q&A 10선 | 2,311줄 · Mermaid 28 | [05_소프트웨어_공학.md](./05_소프트웨어_공학.md) |
-| **PART 06** | **컴퓨터 구조와 운영체제의 이해** | CPU 5단계 파이프라이닝·분기예측, **NVMe 64K 큐·WAF·CXL**, **MESI 캐시 일관성·거짓 공유**, 가상메모리·Page Fault·CoW·**OOM Killer(137)**·`mmap`, CFS 스케줄링, Load Average(`R+D`) 3분 진단, Zero-Copy, 6대 IPC, CAS·`StampedLock`·`jstack` 덤프, SIMD·DOD·Compressed OOPs & Q&A 10선 | 2,267줄 · Mermaid 19 | [06_컴퓨터_구조와_운영체제.md](./06_컴퓨터_구조와_운영체제.md) |
-| **PART 07** | **데이터베이스 기술** | CBO 옵티마이저·InnoDB vs PostgreSQL, 실전 ERD·**UUID v7**·Soft Delete 유니크, ACID·MVCC·비관적/낙관적 락·데드락, B+Tree·`EXPLAIN`·ICP·**`pgvector` HNSW 벡터 인덱스**, HikariCP & JPA N+1, NoSQL·**NewSQL(Spanner/TiDB)**·샤딩, 행 단위 정규화 & `JSONB GIN`, 백업·`gh-ost` Online DDL·DR Drill & Q&A 10선 | 2,686줄 · Mermaid 42 | [07_데이터베이스_기술.md](./07_데이터베이스_기술.md) |
-| **PART 08** | **네트워크 기술** | TCP 3/4-Way·`TIME_WAIT`/`CLOSE_WAIT`, DNS 8종·GSLB, Apache vs Nginx(`epoll`) `nginx.conf`, 다층 캐시, 바이너리/텍스트 프레이밍·Sticky Packet, TCP 20B 헤더·Nagle/Delayed ACK, **TLS 1.3**, CRP & CWV, 세션 고정·CHIPS·**OAuth2 PKCE·Passkey**, CIDR/NAT, Reactor/Proactor·Netty·`io_uring`, DDoS·mTLS·제로트러스트, WebSocket & Q&A 10선 | 2,278줄 · Mermaid 26 | [08_네트워크_기술.md](./08_네트워크_기술.md) |
-| **PART 09** | **아키텍처** | DAU 1,000만 용량 산정 & 5단계 아키텍처 진화, 스타벅스 분산 시스템(대기열/배압/DLQ/멱등성), Redis ZSET·캐시 3대 재앙 방어·**분산 락 & 펜싱 토큰**, MSA·Outbox/CDC·CQRS·Kafka 순서·Snowflake ID, 멀티 리전 Active-Active·Expand/Contract·`preStop: sleep 10`, Lua Rate Limiter, 27배 Retry Storm & 카오스 엔지니어링 & Q&A 10선 | 2,301줄 · Mermaid 42 | [09_아키텍처.md](./09_아키텍처.md) |
-| **PART 10** | **클라우드, 빅데이터, 인공지능** | AWS Nitro·FinOps, VPC(SG/NACL/NAT GW)·IAM Role/IRSA/OIDC·S3 Presigned URL/CloudFront OAC, 서버리스 비교, 리눅스 컨테이너 커널(Namespaces/cgroups/OverlayFS)·멀티스테이지 Docker·K8s QoS/Karpenter, Iceberg 레이크하우스·Modern Data Stack(dbt/DuckDB), **추론형 LLM·Context Engineering·Prompt Caching·Structured Outputs·Advanced RAG·AI 에이전트(MCP)·AI Eval(RAGAS)·vLLM(TTFT/TPOT)** & Q&A 10선 | 2,431줄 · Mermaid 44 | [10_클라우드_빅데이터_인공지능.md](./10_클라우드_빅데이터_인공지능.md) |
-| **단권 통합본** | **전체 1권 풀버전** | 위 10개 파트 전 내용을 단 한 권으로 엮은 마스터 파일 (23,942라인 · 약 138만 자 · 2.38MB) | **23,942줄 · 2.38MB** | [full_book.md](./full_book.md) |
+| **PART 01** | **소프트웨어 개발** | CS 8학기 로드맵·**5대 개발 도구 생태계**, FSM 도메인·**경량 RFC/Design Doc 템플릿**, SDLC·**장애 골든타임 15분 Slack 템플릿**, **PR 코드 리뷰 Good/Bad**, **AI 에이전트 Spec-Driven 1시간 캡스톤 미니 랩** & Q&A 13선 | 2,898줄 · Mermaid 20 | [01_소프트웨어_개발.md](./01_소프트웨어_개발.md) |
+| **PART 02** | **소프트웨어의 종류와 특징** | Ring 0/3·RTOS·**eBPF XDP C 커널 코드 & Rust→Wasm**, **iOS Swift `WKWebView`/Android 브릿지·Universal/App Links JSON**·KMP, **Zod+tRPC Contract-First**, **RSC Streaming·`PerformanceObserver` Web Vitals RUM**, **PWA VAPID Push·IndexedDB Background Sync** & Q&A 8선 | 4,135줄 · Mermaid 19 | [02_소프트웨어의_종류와_특징.md](./02_소프트웨어의_종류와_특징.md) |
+| **PART 03** | **개발 언어 및 프레임워크** | **5대 언어 비동기 병렬 1:1 비교 코드**, C/C++ 메모리·`vtable`, SOLID, **Java 8→25 LTS·ClassLoader·JMM**, React Fiber·**React 19(Compiler/`use()`/Actions)·상태관리 4대장**, **모바일 MVI·Offline-First**, **서버 3종 Graceful Shutdown**, Python `uv`/No-GIL, **TS 고급 타입 4선**, npm 공급망 보안, **JVM GC 로그 판독·누수 4대 리팩터링** & Q&A 10선 | 3,644줄 · Mermaid 35 | [03_개발_언어_및_프레임워크.md](./03_개발_언어_및_프레임워크.md) |
+| **PART 04** | **개발할 때 알아야 하는 필수 지식** | 자료구조·**AVL/RBT·Skip List·Union-Find·Segment/Fenwick·Trie·LRU**, **GoF 디자인 패턴 6선**, OpenAPI·**GraphQL DataLoader·gRPC 양방향 스트리밍**, **REST 멱등성 상태 머신**, **`asyncPool` 동시성 풀·SWR**, **데이터 포맷 8대장·SAX/`ijson` 스트리밍 파싱**, **Webhook 송신자·FCM/APNs**, **A*·위상정렬·Consistent Hashing 코드** & Q&A 12선 | 3,491줄 · Mermaid 33 | [04_개발_필수_지식.md](./04_개발_필수_지식.md) |
+| **PART 05** | **소프트웨어 공학** | **SPACE/DevEx·굿하트의 법칙**, 응집/결합도·**디자인 시스템·Module Federation MFE**, **대규모 애자일(Spotify/LeSS/SAFe)**, **Prometheus Multi-Window Burn-Rate YAML·Terraform State Locking**, **Argo Rollouts 자동 카나리 YAML**·DevSecOps, **DDD·ArchUnit·CQRS/Event Sourcing**, **변이 테스트·Playwright E2E**, **`git bisect run`·SSH 커밋 서명·`worktree`** & Q&A 10선 | 3,173줄 · Mermaid 34 | [05_소프트웨어_공학.md](./05_소프트웨어_공학.md) |
+| **PART 06** | **컴퓨터 구조와 운영체제의 이해** | **가상화·Firecracker MicroVM·Unikernel**, 파이프라이닝·분기예측, NVMe·CXL, MESI·OOM(137)·`mmap`, **시분할·Linux 6.6+ EEVDF/CFS·NUMA 튜닝**, **파일시스템 4대장(`ext4`/`XFS`/`Btrfs`/`ZFS`)·`blk-mq`**, **ELF PLT/GOT·프로세스 7상태·`/proc/<pid>` 해부**, **`SO_REUSEPORT` vs 워크스틸링·Thundering Herd**, CAS·`jstack`, SIMD·Compressed OOPs & Q&A 10선 | 2,693줄 · Mermaid 24 | [06_컴퓨터_구조와_운영체제.md](./06_컴퓨터_구조와_운영체제.md) |
+| **PART 07** | **데이터베이스 기술** | **OLTP(행) vs OLAP(열)·TSDB**, CBO·InnoDB vs PostgreSQL, ERD·UUID v7·Soft Delete, **InnoDB 내구성 튜닝 & PostgreSQL `AUTOVACUUM`/XID Wraparound**, **`EXPLAIN ANALYZE` 3종 슬로우 쿼리 튜닝 워크샵**·`pgvector`, HikariCP·N+1, **NoSQL 4대장 실전 쿼리**·NewSQL, 행 단위 정규화·`JSONB GIN`, 백업·`gh-ost`, **현업 DBA 5분 장애 응급 처치 SQL 치트시트** & Q&A 10선 | 3,563줄 · Mermaid 45 | [07_데이터베이스_기술.md](./07_데이터베이스_기술.md) |
+| **PART 08** | **네트워크 기술** | **고트래픽 `/etc/sysctl.conf` 튜닝**, **`dig +trace`·DNSSEC/DoH/DoT·Split-Horizon**, Nginx `nginx.conf`, **`Vary` 파편화·Origin Shield/Request Collapsing**, 프레이밍·TCP 20B·Nagle, **HTTP/3 QUIC Connection Migration & QPACK**·TLS 1.3, CRP·CWV, 세션·**RS256 JWKS 키 로테이션·PASETO**·OAuth2 PKCE, **ARP/BGP 사고·L4 DSR**, Reactor/Proactor·`io_uring`, DDoS·mTLS, **프로덕션 WebSocket & WebTransport** & Q&A 10선 | 3,078줄 · Mermaid 30 | [08_네트워크_기술.md](./08_네트워크_기술.md) |
+| **PART 09** | **아키텍처** | **C4 모델·품질 트레이드오프 매트릭스**, DAU 1,000만 아키텍처 진화, **스타벅스 가상 대기열 Redis ZSET(Python/Java+Lua) 실전 코드**, Redis 캐시 방어·분산 락·펜싱 토큰, **OpenTelemetry W3C `traceparent` 분산 추적**·Outbox/CQRS/Federation, 멀티 리전·Expand/Contract, **Spring Cloud Gateway & Envoy YAML**, **Priority Load Shedding & SEV-1~4 온콜 런북** & Q&A 10선 | 3,125줄 · Mermaid 46 | [09_아키텍처.md](./09_아키텍처.md) |
+| **PART 10** | **클라우드, 빅데이터, 인공지능** | **Terraform AWS VPC/EC2 & 12-Factor**, AWS Nitro·FinOps·VPC/IAM/CloudFront OAC, **SaaS 멀티 테넌시(Silo/Bridge/Pool + PostgreSQL RLS SQL)**, **AWS/GCP/Azure 10대 서비스 대조표**, **S3→SQS→Lambda `Partial Batch Response`**, 컨테이너 커널·멀티스테이지 Docker·K8s QoS/Karpenter, Iceberg·dbt/DuckDB, **3단계 추천 시스템·A/B 테스트(SRM)**, **MoE·Native Multimodal·Speculative Decoding·FastMCP & 안전 ReAct 에이전트 Python 코드** & Q&A 10선 | 3,396줄 · Mermaid 49 | [10_클라우드_빅데이터_인공지능.md](./10_클라우드_빅데이터_인공지능.md) |
+| **단권 통합본** | **전체 1권 풀버전** | 위 10개 파트 전 내용을 단 한 권으로 엮은 마스터 파일 (33,196라인 · 약 185만 자 · 3.09MB) | **33,196줄 · 3.09MB** | [full_book.md](./full_book.md) |
 
 ---
 
 ## 💻 로컬 실행 및 리빌드 방법
 
 ```bash
-# 마크다운 수정 후 통합본(full_book.md) 및 웹 데이터(book-data.js) 리빌드 & 자동 품질 감사
+# 마크다운 수정 후 통합본(full_book.md), 청크 데이터(data/*.json), 검색 인덱스 및 자동 품질 감사 실행
 python build_site.py
 
 # 로컬 웹서버 실행 (포트 8000)
@@ -65,4 +66,4 @@ flowchart LR
 ```
 
 ---
-*Created & Orchestrated with Antigravity AI Multi-Agent System (v3.0 Master Edition)*
+*Created & Orchestrated with Antigravity AI Multi-Agent System (v4.0 Definitive Reference Edition)*
